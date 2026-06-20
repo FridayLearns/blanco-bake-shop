@@ -1,0 +1,67 @@
+// Prisma schema for Blanco Bake Shop
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  icon        String?
+  subCategories String? // JSON string array of subcategory names
+  createdAt   DateTime  @default(now())
+  products    Product[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String
+  longDescription String?
+  price       Float
+  oldPrice    Float?
+  image       String
+  gallery     String?  // JSON string array of image URLs
+  rating      Float    @default(0)
+  reviewCount Int      @default(0)
+  bestSeller  Boolean  @default(false)
+  featured    Boolean  @default(false)
+  subCategory String?  // e.g. "Whole Wheat", "Pineapple"
+  tags        String?  // JSON string array
+  ingredients String?  // JSON string array
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id])
+  reviews     Review[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  authorName String
+  authorAvatar String?
+  rating    Float
+  title     String
+  comment   String
+  images    String?  // JSON string array of image URLs
+  helpful   Int      @default(0)
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  sessionId String
+  productId String
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+}

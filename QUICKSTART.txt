@@ -1,0 +1,30 @@
+╔══════════════════════════════════════════════════════════════╗
+║         Blanco Bake Shop  —  Quick Start (3 steps)           ║
+╚══════════════════════════════════════════════════════════════╝
+
+1) Install Node.js LTS from https://nodejs.org  (one time)
+
+2) Open a terminal inside this folder and run:
+
+       npm install
+       npm run db:push
+       npm run dev
+
+3) Open your browser to:   http://localhost:3000
+
+   ──────────────────────────────────────────────────────────
+   Stop the server:  press  Ctrl + C  in the terminal
+   ──────────────────────────────────────────────────────────
+
+
+EASY MODE (Windows):
+   Just double-click  start-windows.bat
+
+EASY MODE (mac / Linux):
+   In Terminal, run:   ./start-mac-linux.sh
+
+
+For full instructions, troubleshooting, customization, and
+deployment guides, see README.md
+
+   🥐  Enjoy!  🥖
